@@ -29,9 +29,9 @@ import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-import static net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED;
-import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED;
 import static rzk.wirelessredstone.misc.WRProperties.LINKED;
 
 public class ModelGenerator extends FabricModelProvider
@@ -89,7 +89,7 @@ public class ModelGenerator extends FabricModelProvider
 			.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "/bottom_" + state))
 			.put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "/top_" + state));
 
-		var base = new ModelTemplate(Optional.of(new ResourceLocation(WirelessRedstone.MOD_ID, "block/template/attachment")), Optional.empty(), TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE);
+		var base = new ModelTemplate(Optional.of(WirelessRedstone.id("block/template/attachment")), Optional.empty(), TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE);
 		var off = base.create(ModelLocationUtils.getModelLocation(block, "_off"), textureMap.apply("off"), generators.modelOutput);
 		var on = base.create(ModelLocationUtils.getModelLocation(block, "_on"), textureMap.apply("on"), generators.modelOutput);
 
@@ -146,7 +146,7 @@ public class ModelGenerator extends FabricModelProvider
 			.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "/bottom_" + linked + "_" + state))
 			.put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "/top_" + linked + "_" + state));
 
-		var base = new ModelTemplate(Optional.of(new ResourceLocation(WirelessRedstone.MOD_ID, "block/template/attachment")), Optional.empty(), TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE);
+		var base = new ModelTemplate(Optional.of(WirelessRedstone.id("block/template/attachment")), Optional.empty(), TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE);
 		var unlinkedOff = base.create(ModelLocationUtils.getModelLocation(block, "_unlinked_off"), textureMap.apply("unlinked", "off"), generators.modelOutput);
 		var unlinkedOn = base.create(ModelLocationUtils.getModelLocation(block, "_unlinked_on"), textureMap.apply("unlinked", "on"), generators.modelOutput);
 		var linkedOff = base.create(ModelLocationUtils.getModelLocation(block, "_linked_off"), textureMap.apply("linked", "off"), generators.modelOutput);

@@ -2,7 +2,6 @@ package rzk.wirelessredstone.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import rzk.wirelessredstone.WirelessRedstone;
@@ -32,7 +31,7 @@ public class ModBlockEntities
 
 	private static <T extends BlockEntity> BlockEntityType<T> registerBlockEntity(String name, BlockEntityType<T> blockEntityType)
 	{
-		var resourceLocation = new ResourceLocation(WirelessRedstone.MOD_ID, name);
+		var resourceLocation = WirelessRedstone.id(name);
 		Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, resourceLocation, blockEntityType);
 		return blockEntityType;
 	}

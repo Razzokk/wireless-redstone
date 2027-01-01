@@ -5,7 +5,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import rzk.wirelessredstone.WirelessRedstone;
 
@@ -13,7 +12,7 @@ import java.nio.ByteBuffer;
 import java.util.Arrays;
 
 public record SnifferHighlightPacket(long timestamp, InteractionHand hand, BlockPos[] coords) implements CustomPacketPayload {
-	public static final CustomPacketPayload.Type<SnifferHighlightPacket> TYPE = new CustomPacketPayload.Type<>(new ResourceLocation(WirelessRedstone.MOD_ID, "sniffer_highlight"));
+	public static final CustomPacketPayload.Type<SnifferHighlightPacket> TYPE = new CustomPacketPayload.Type<>(WirelessRedstone.id("sniffer_highlight"));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, SnifferHighlightPacket> STREAM_CODEC = StreamCodec.composite(
 		ByteBufCodecs.VAR_LONG, SnifferHighlightPacket::timestamp,

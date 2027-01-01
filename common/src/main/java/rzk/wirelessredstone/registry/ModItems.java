@@ -3,7 +3,6 @@ package rzk.wirelessredstone.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
@@ -45,7 +44,7 @@ public final class ModItems
 
 	private static Item registerItem(String name, Item item)
 	{
-		var resourceLocation = new ResourceLocation(WirelessRedstone.MOD_ID, name);
+		var resourceLocation = WirelessRedstone.id(name);
 		Registry.register(BuiltInRegistries.ITEM, resourceLocation, item);
 		return item;
 	}

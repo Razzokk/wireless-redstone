@@ -2,7 +2,6 @@ package rzk.wirelessredstone.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import rzk.wirelessredstone.WirelessRedstone;
 import rzk.wirelessredstone.block.P2pRedstoneReceiverAttachmentBlock;
@@ -41,7 +40,7 @@ public final class ModBlocks
 
 	private static Block registerBlock(String name, Block block)
 	{
-		var resourceLocation = new ResourceLocation(WirelessRedstone.MOD_ID, name);
+		var resourceLocation = WirelessRedstone.id(name);
 		Registry.register(BuiltInRegistries.BLOCK, resourceLocation, block);
 		return block;
 	}

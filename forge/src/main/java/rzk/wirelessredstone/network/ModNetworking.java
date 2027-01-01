@@ -1,6 +1,5 @@
 package rzk.wirelessredstone.network;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.SimpleChannel;
@@ -14,7 +13,7 @@ import rzk.wirelessredstone.misc.Frequency;
 public class ModNetworking
 {
 	public static final SimpleChannel INSTANCE = ChannelBuilder
-		.named(new ResourceLocation(WirelessRedstone.MOD_ID, "main"))
+		.named(WirelessRedstone.id("main"))
 		.simpleChannel();
 
 	public static void registerMessages()
