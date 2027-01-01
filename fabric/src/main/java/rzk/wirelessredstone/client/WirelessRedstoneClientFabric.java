@@ -25,7 +25,7 @@ public class WirelessRedstoneClientFabric implements ClientModInitializer
 		WirelessRedstoneClient.registerBlockEntityRenderers();
 		WirelessRedstoneClient.registerItemProperties();
 
-		WorldRenderEvents.AFTER_TRANSLUCENT.register(WorldOverlayRendererFabric::render);
+		WorldRenderEvents.LAST.register(WorldOverlayRendererFabric::render);
 		HudRenderCallback.EVENT.register((drawContext, tickDelta) -> HudRenderer.renderP2pTarget(drawContext));
 
 		ClientPlayNetworking.registerGlobalReceiver(SnifferHighlightPacket.TYPE, (packet, context) ->

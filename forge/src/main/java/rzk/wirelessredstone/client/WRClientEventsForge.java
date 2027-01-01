@@ -12,24 +12,21 @@ import rzk.wirelessredstone.item.SnifferItem;
 
 public class WRClientEventsForge
 {
-	public static void handleSnifferHighlightPacket(long timestamp, InteractionHand hand, BlockPos[] coords)
-	{
+	public static void handleSnifferHighlightPacket(long timestamp, InteractionHand hand, BlockPos[] coords) {
 		var player = Minecraft.getInstance().player;
 		var stack = player.getItemInHand(hand);
 		SnifferItem.setHighlightedBlocks(timestamp, stack, coords);
 	}
 
 	@SubscribeEvent
-	public static void renderWorld(RenderLevelStageEvent event)
-	{
-		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+	public static void renderWorld(RenderLevelStageEvent event) {
+		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER) return;
 		var level = Minecraft.getInstance().level;
-		WorldOverlayRenderer.render(level, event.getCamera().getPosition(), event.getPoseStack(), event.getPartialTick());
+		WorldOverlayRenderer.render(level, event.getCamera().getPosition(), event.getPartialTick());
 	}
 
 	@SubscribeEvent
-	public static void renderHud(CustomizeGuiOverlayEvent event)
-	{
+	public static void renderHud(CustomizeGuiOverlayEvent event) {
 		HudRenderer.renderP2pTarget(event.getGuiGraphics());
 	}
 }
