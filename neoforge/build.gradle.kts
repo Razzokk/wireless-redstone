@@ -21,8 +21,7 @@ neoForge {
 		mappingsVersion = libs.versions.parchment
 	}
 
-	val common = project(":common")
-	val at = common.file("src/main/resources/META-INF/accesstransformer.cfg")
+	val at = file("src/main/resources/META-INF/accesstransformer.cfg")
 	if (at.exists()) setAccessTransformers(at)
 	validateAccessTransformers = true
 

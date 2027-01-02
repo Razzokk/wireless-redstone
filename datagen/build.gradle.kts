@@ -1,3 +1,5 @@
+import mod.gradle.Mod
+
 plugins {
 	id("loader")
 	alias(libs.plugins.loom)
@@ -14,6 +16,12 @@ dependencies {
 	modImplementation(libs.fabric.loader)
 	modImplementation(libs.fabric.api)
 	implementation(project(":fabric", "namedElements"))
+}
+
+loom {
+	val aw = project(":fabric").file("src/main/resources/${Mod.ID}.classtweaker")
+	if (aw.exists()) accessWidenerPath.set(aw)
+	enableTransitiveAccessWideners.set(true)
 }
 
 fabricApi {

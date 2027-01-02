@@ -102,6 +102,8 @@ tasks {
 			expand(expandProps)
 		}
 
+		exclude("META-INF/accesstransformer-common.cfg")
+
 		// Do not include .cache from generated resources
 		exclude("\\.cache")
 	}

@@ -2,6 +2,7 @@ package rzk.wirelessredstone.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import rzk.wirelessredstone.misc.Frequency;
+import rzk.wirelessredstone.registry.ModComponents;
 
 public abstract class RedstoneTransceiverBlockEntity extends BlockEntity {
 	protected int frequency = Frequency.INVALID;
@@ -33,6 +35,19 @@ public abstract class RedstoneTransceiverBlockEntity extends BlockEntity {
 		setChanged();
 		var state = getBlockState();
 		level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+	}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder components) {
+		if (!Frequency.isValid(frequency)) return;
+		components.set(ModComponents.frequency, frequency);
+	}
+
+	@Override
+	protected void applyImplicitComponents(DataComponentInput componentInput) {
+		var frequency = componentInput.getOrDefault(ModComponents.frequency, Frequency.INVALID);
+		if (!Frequency.isValid(frequency)) return;
+		this.frequency = frequency;
 	}
 
 	@Override

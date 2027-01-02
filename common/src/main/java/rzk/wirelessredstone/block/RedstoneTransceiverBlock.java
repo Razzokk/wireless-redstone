@@ -82,7 +82,7 @@ public abstract class RedstoneTransceiverBlock extends Block implements EntityBl
 
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		int frequency = Frequency.get(stack);//TODO
+		int frequency = Frequency.get(stack);
 		if (!Frequency.isValid(frequency)) return;
 		tooltip.add(Frequency.tooltip(frequency));
 	}

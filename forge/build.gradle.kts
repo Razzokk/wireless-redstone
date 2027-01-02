@@ -26,8 +26,7 @@ val mixinConfig = "${Mod.ID}.mixins.json";
 minecraft {
 	mappings(libs.parchment.get().name, "${libs.versions.parchment.get()}-${libs.versions.minecraft.get()}")
 
-	val common = project(":common")
-	accessTransformer = common.files("src/main/resources/META-INF/accesstransformer.cfg")
+	accessTransformer = files("src/main/resources/META-INF/accesstransformer.cfg")
 
 	runs {
 		configureEach {
@@ -37,7 +36,7 @@ minecraft {
 			systemProperty("mixin.debug.verbose", "true")
 			systemProperty("mixin.debug.export", "true")
 
-			val file = common.file("src/main/resources/${mixinConfig}")
+			val file = project(":common").file("src/main/resources/${mixinConfig}")
 			if (file.exists()) args("--mixin.config=${mixinConfig}")
 		}
 

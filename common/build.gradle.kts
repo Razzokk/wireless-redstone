@@ -22,6 +22,7 @@ neoForge {
 		mappingsVersion = libs.versions.parchment
 	}
 
+	// Common access transformer is ONLY for the common project, not in production
 	accessTransformers.from("src/main/resources/META-INF/accesstransformer-common.cfg")
 	validateAccessTransformers = true
 }

@@ -33,7 +33,7 @@ dependencies {
 }
 
 loom {
-	val aw = file("src/main/resources/${Mod.ID}.accesswidener")
+	val aw = file("src/main/resources/${Mod.ID}.classtweaker")
 	if (aw.exists()) accessWidenerPath.set(aw)
 
 	runs {
