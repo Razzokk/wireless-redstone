@@ -43,7 +43,3 @@ artifacts {
 	add("commonResources", sourceSets["main"].resources.sourceDirectories.singleFile)
 	add("commonResources", sourceSets["generated"].resources.sourceDirectories.singleFile)
 }
-
-tasks.configureEach {
-	enabled = false
-}

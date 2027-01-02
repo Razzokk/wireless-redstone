@@ -23,7 +23,7 @@ val commonResources = configurations.register("commonResources") {
 }
 
 dependencies {
-	implementation(project(":common"))
+	compileOnly(project(":common"))
 	commonJava(project(":common", commonJava.name))
 	commonResources(project(":common", commonResources.name))
 }

@@ -5,7 +5,7 @@ parchment = "2024.06.16"
 fabric-loader = "0.19.3"
 fabric-api = "0.100.8+1.20.6"
 fabric-range-minecraft = "1.20.6"
-fabric-range-loader = ">=0.17"
+fabric-range-loader = ">=0.18"
 
 neoforge-loader = "20.6.139"
 neoforge-range-loader = "[1,)"
@@ -54,6 +54,6 @@ moddev = { id = "net.neoforged.moddev", version = "2.0.147" }
 
 # net.fabricmc.fabric-loom for new unobfuscated minecraft versions
 # net.fabricmc.fabric-loom-remap for old obfuscated minecraft versions
-loom = { id = "net.fabricmc.fabric-loom-remap", version = "1.18-SNAPSHOT" }
+loom = { id = "net.fabricmc.fabric-loom-remap", version = "1.20-SNAPSHOT" }
 
-forge-gradle = { id = "net.minecraftforge.gradle", version = "[7.0.40,8)" }
+forge-gradle = { id = "net.minecraftforge.gradle", version = "[7.0.42,8)" }
